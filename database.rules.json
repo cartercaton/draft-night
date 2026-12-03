@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": "$code.length >= 4 && $code.length <= 6",
+        "state": { ".write": "$code.length >= 4 && $code.length <= 6" },
+        "host":  { ".write": "$code.length >= 4 && $code.length <= 6" },
+        "players": {
+          "$player": {
+            ".write": "$code.length >= 4 && $code.length <= 6",
+            ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 16"
+          }
+        }
+      }
+    }
+  }
+}
